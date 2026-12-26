@@ -34,7 +34,11 @@ class TestingHelper{
 			limit = this.functions.length;
 		}
 		else if(typeof limit === 'string'){
-			limit = this.functions.findIndex(([name, func])=>(name===limit))+1;
+			const idx = this.functions.findIndex(([name]) => name === limit);
+			if (idx < 0) {
+				throw new Error(`Function "${limit}" not found`);
+			}
+			limit = idx + 1;
 		}
 		else if(typeof limit === 'number'){
 			limit = Math.min(this.functions.length, limit);
